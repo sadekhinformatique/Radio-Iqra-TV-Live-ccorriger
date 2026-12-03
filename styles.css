@@ -385,6 +385,12 @@ body {
   color: var(--muted);
 }
 
+.status .dot {
+  background: #5a5f6b;
+  animation: none;
+  box-shadow: none;
+}
+
 .status.on {
   color: var(--text);
 }
