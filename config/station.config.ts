@@ -9,72 +9,55 @@ import { StationConfig } from '../types';
  */
 export const station: StationConfig = {
   // ---------- Identité ----------
-  name: 'NOM DE LA RADIO',
-  shortName: 'NR',
-  slogan: 'La radio qui vous ressemble',
+  name: 'RADIO IQRA TV',
+  shortName: 'IQRA',
+  slogan: 'La Voix du Saint Coran',
   description:
-    "Décrivez ici la station en une ou deux phrases : sa ligne éditoriale, son public, sa région. Ce texte s'affiche sous le nom de la radio.",
-  frequency: 'LIVE',
-  location: 'Votre ville',
+    "Station islamique basée au Burkina Faso, dédiée à la diffusion des enseignements authentiques de l'Islam : coran, conférences et programmes de proximité.",
+  frequency: '96.1 MHZ',
+  location: 'Burkina Faso',
 
   // ---------- Diffusion ----------
-  streamUrl: 'https://exemple.com/radio.mp3',
+  streamUrl: 'https://a10.asurahosting.com:8170/radio.mp3',
   streamType: 'audio/mpeg',
 
   // ---------- Logo ----------
-  // Placez le fichier dans /public (ex. public/logo.png) puis indiquez "/logo.png".
-  // Laissez vide pour afficher un monogramme à partir de `shortName`.
-  logo: '',
+  logo: '/logo.png',
 
   // ---------- Couleurs ----------
   theme: {
-    primary: '#6366f1',
-    accent: '#22d3ee',
+    primary: '#0a8f4d',
+    accent: '#f0d860',
   },
 
   // ---------- À propos ----------
   about: {
     title: 'Notre mission',
-    text: "Racontez l'histoire de la radio, ses valeurs et ce qui la rend unique. Deux à trois phrases suffisent.",
+    text: "Radio Iqra TV diffuse le Saint Coran et les enseignements authentiques de l'Islam, 24 heures sur 24, depuis le Burkina Faso. Une radio de proximité, accessible partout, sur téléphone comme sur ordinateur.",
     highlights: [
-      { icon: 'fas fa-tower-broadcast', title: 'Direct', text: 'Une programmation continue, 24 h/24.' },
-      { icon: 'fas fa-microphone-lines', title: 'Proximité', text: 'Des animateurs et des voix de la région.' },
-      { icon: 'fas fa-circle-info', title: 'Information', text: 'Actualité locale, culture et services.' },
+      { icon: 'fas fa-tower-broadcast', title: 'Direct', text: 'Une diffusion continue, 24 h/24, sur 96.1 MHZ.' },
+      { icon: 'fas fa-book-open', title: 'Coran & enseignements', text: 'Récitations, tafsir et conférences.' },
+      { icon: 'fas fa-globe', title: 'Partout', text: 'Écoutez depuis un téléphone, une tablette ou un ordinateur.' },
     ],
   },
 
   // ---------- Contact ----------
-  contact: {
-    email: 'contact@exemple.com',
-    phone: '',
-    whatsapp: '',
-    address: '',
-  },
+  contact: {},
 
   // ---------- Réseaux sociaux ----------
-  socials: [
-    { label: 'Facebook', url: '#', icon: 'fab fa-facebook-f' },
-    { label: 'Instagram', url: '#', icon: 'fab fa-instagram' },
-    { label: 'YouTube', url: '#', icon: 'fab fa-youtube' },
-    { label: 'WhatsApp', url: '#', icon: 'fab fa-whatsapp' },
-  ],
+  socials: [],
 
   // ---------- Modules affichés ----------
   features: {
-    visualizer: true,
+    visualizer: false,
     facts: true,
-    schedule: true,
+    schedule: false,
     about: true,
-    socials: true,
+    socials: false,
   },
 
-  // ---------- Grille des programmes (exemples à remplacer) ----------
-  schedule: [
-    { day: 'Lundi – Vendredi', time: '06:00', title: 'Réveil matinal', host: 'La rédaction' },
-    { day: 'Lundi – Vendredi', time: '12:00', title: 'Journal de la mi-journée', host: 'Rédaction' },
-    { day: 'Samedi', time: '16:00', title: 'Musique & dédicaces', host: 'Animation' },
-    { day: 'Dimanche', time: '09:00', title: 'Grande émission du dimanche', host: 'Animation' },
-  ],
+  // ---------- Grille des programmes ----------
+  schedule: [],
 
   // ---------- Faits de secours (sans IA) ----------
   facts: [
@@ -83,20 +66,21 @@ export const station: StationConfig = {
       content: 'La station émet 24 h/24 : appuyez sur lecture et laissez-vous porter.',
     },
     {
-      title: 'Une radio de proximité',
-      content: 'Des programmes pensés pour la région, ses habitants et ses talents.',
+      title: 'La Voix du Saint Coran',
+      content: 'Récitations et enseignements authentiques de l’Islam, en continu.',
     },
     {
-      title: 'Disponible partout',
-      content: 'Écoutez depuis un téléphone, une tablette ou un ordinateur, sans installer d’application.',
+      title: '96.1 MHZ',
+      content: 'Au Burkina Faso sur 96.1 MHZ, et partout dans le monde depuis votre navigateur.',
     },
   ],
 
   // ---------- Référencement / onglet navigateur ----------
   seo: {
-    title: 'NOM DE LA RADIO — Écoutez en direct',
-    description: 'Écoutez NOM DE LA RADIO en direct depuis votre navigateur, où que vous soyez.',
+    title: 'RADIO IQRA TV — La Voix du Saint Coran, 96.1 MHZ',
+    description:
+      'Écoutez RADIO IQRA TV en direct : le Saint Coran et les enseignements authentiques de l’Islam, 24 h/24, depuis le Burkina Faso.',
   },
 
-  footerNote: 'Diffusion en direct 24 h/24',
+  footerNote: 'Diffusion en direct 24 h/24 — 96.1 MHZ',
 };

@@ -6,3 +6,13 @@ dist/
 .DS_Store
 *.local
 .vite/
+# Projet radio-platform récupéré (dépôt git séparé, non poussé)
+radio-platform/
+
+# Copies locales / artefacts hors depot
+radio-base/
+lecteur-radio/
+radio-laravel/
+radio-iqra-tv/
+iqra-tv-netlify-build.zip
+nouveau-client.ps1

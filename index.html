@@ -3,9 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Écoutez la radio en direct depuis votre navigateur." />
+    <meta name="description" content="Écoutez RADIO IQRA TV en direct : le Saint Coran et les enseignements authentiques de l’Islam, 24 h/24, depuis le Burkina Faso." />
+    <meta name="keywords" content="radio islamique, coran, burkina faso, iqra, 96.1 mhz, radio en direct" />
+    <meta name="author" content="RADIO IQRA TV" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#07080b" />
-    <title>Radio en direct</title>
+    <title>RADIO IQRA TV — La Voix du Saint Coran, 96.1 MHZ</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="RADIO IQRA TV — La Voix du Saint Coran" />
+    <meta property="og:description" content="Écoutez RADIO IQRA TV en direct : le Saint Coran et les enseignements authentiques de l’Islam, 24 h/24." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RADIO IQRA TV — La Voix du Saint Coran" />
+    <meta name="twitter:description" content="Écoutez RADIO IQRA TV en direct : le Saint Coran et les enseignements authentiques de l’Islam, 24 h/24." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="IQRA TV" />
+    <meta name="mobile-web-app-capable" content="yes" />
 
     <link
       rel="stylesheet"
@@ -21,5 +47,25 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          var hadController = !!navigator.serviceWorker.controller;
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then(function (reg) {
+              reg.update();
+            })
+            .catch(function () {});
+          if (hadController) {
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (window.__iqraReloaded) return;
+              window.__iqraReloaded = true;
+              window.location.reload();
+            });
+          }
+        });
+      }
+    </script>
   </body>
 </html>
