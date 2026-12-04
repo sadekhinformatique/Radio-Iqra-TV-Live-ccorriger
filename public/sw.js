@@ -2,7 +2,7 @@
    Network-first : l'utilisateur reçoit toujours la dernière version publiée.
    Bump CACHE_VERSION à chaque mise à jour du shell de l'application. */
 
-const CACHE_VERSION = 'iqra-live-v1';
+const CACHE_VERSION = 'iqra-tv-v1';
 const SHELL = [
   '/',
   '/index.html',

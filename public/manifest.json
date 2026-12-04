@@ -1,15 +1,15 @@
 {
-  "name": "RADIO IQRA TV - La Voix du Saint Coran",
+  "name": "RADIO IQRA TV — La Voix du Saint Coran",
   "short_name": "IQRA TV",
-  "description": "Radio islamique du Burkina Faso : écoute du direct, enseignements et conseils.",
+  "description": "Radio islamique du Burkina Faso : le Saint Coran et les enseignements authentiques de l’Islam, en direct 24 h/24.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
   "categories": ["music", "education", "lifestyle"],
   "icons": [
     {

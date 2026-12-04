@@ -1,6 +1,4 @@
-
 import React, { useEffect, useRef } from 'react';
-import { COLORS } from '../constants';
 
 interface VisualizerProps {
   audioContext: AudioContext | null;
@@ -8,9 +6,13 @@ interface VisualizerProps {
   isPlaying: boolean;
 }
 
+const readColor = (el: Element, name: string, fallback: string) => {
+  const value = getComputedStyle(el).getPropertyValue(name).trim();
+  return value || fallback;
+};
+
 const Visualizer: React.FC<VisualizerProps> = ({ audioContext, source, isPlaying }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  // Fix: Expected 1 arguments, but got 0. Initialized with null.
   const animationIdRef = useRef<number | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
 
@@ -20,6 +22,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ audioContext, source, isPlaying
     if (!analyserRef.current) {
       const analyser = audioContext.createAnalyser();
       analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.8;
       source.connect(analyser);
       analyserRef.current = analyser;
     }
@@ -27,6 +30,9 @@ const Visualizer: React.FC<VisualizerProps> = ({ audioContext, source, isPlaying
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const primary = readColor(canvas, '--brand', '#6366f1');
+    const accent = readColor(canvas, '--accent', '#22d3ee');
 
     const bufferLength = analyserRef.current.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
@@ -36,31 +42,26 @@ const Visualizer: React.FC<VisualizerProps> = ({ audioContext, source, isPlaying
       analyserRef.current!.getByteFrequencyData(dataArray);
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      const barWidth = (canvas.width / bufferLength) * 2.5;
-      let barHeight;
+
+      const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
+      gradient.addColorStop(0, primary);
+      gradient.addColorStop(1, accent);
+      ctx.fillStyle = gradient;
+
+      const barWidth = (canvas.width / bufferLength) * 2.2;
       let x = 0;
 
       for (let i = 0; i < bufferLength; i++) {
-        barHeight = (dataArray[i] / 255) * canvas.height;
-
-        // Gradient based on Burkina colors
-        const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
-        gradient.addColorStop(0, COLORS.GREEN);
-        gradient.addColorStop(0.5, COLORS.YELLOW);
-        gradient.addColorStop(1, COLORS.RED);
-
-        ctx.fillStyle = gradient;
+        const barHeight = Math.max((dataArray[i] / 255) * canvas.height, 2);
         ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
-
-        x += barWidth + 1;
+        x += barWidth + 2;
       }
     };
 
     if (isPlaying) {
       draw();
-    } else {
-      if (animationIdRef.current !== null) cancelAnimationFrame(animationIdRef.current);
+    } else if (animationIdRef.current !== null) {
+      cancelAnimationFrame(animationIdRef.current);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
@@ -69,14 +70,7 @@ const Visualizer: React.FC<VisualizerProps> = ({ audioContext, source, isPlaying
     };
   }, [audioContext, source, isPlaying]);
 
-  return (
-    <canvas 
-      ref={canvasRef} 
-      className="w-full h-32 opacity-80 rounded-lg"
-      width={600}
-      height={150}
-    />
-  );
+  return <canvas ref={canvasRef} className="viz" width={720} height={140} aria-hidden="true" />;
 };
 
 export default Visualizer;
