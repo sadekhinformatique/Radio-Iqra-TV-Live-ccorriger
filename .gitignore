@@ -1,18 +1,41 @@
+# Dépendances / build Expo
 node_modules/
+.expo/
 dist/
+web-build/
+coverage/
+*.tsbuildinfo
+
+# Sorties natives générées (Continuous Native Generation)
+/android/
+/ios/
+*.apk
+*.aab
+*.ipa
+
+# Secrets et signatures
 .env
 .env.*
 !.env.example
-.DS_Store
-*.local
-.vite/
-# Projet radio-platform récupéré (dépôt git séparé, non poussé)
-radio-platform/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
 
-# Copies locales / artefacts hors depot
-radio-base/
-lecteur-radio/
-radio-laravel/
-radio-iqra-tv/
-iqra-tv-netlify-build.zip
-nouveau-client.ps1
+# TypeScript / typegen Expo (généré, supprimé par Expo quand les routes typées sont désactivées)
+expo-env.d.ts
+
+# Divers
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
+
+.vercel/
+.vercel
+.env*

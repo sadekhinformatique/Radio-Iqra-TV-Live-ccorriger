@@ -1,0 +1,126 @@
+{
+  "expo": {
+    "name": "RADIO IQRA BF",
+    "slug": "radio-iqra-bf",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "radioiqrab",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "assets/**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "CFBundleDevelopmentRegion": "fr",
+        "CFBundleLocalizations": [
+          "fr",
+          "ar"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#073D32"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.anonymous.radioiqrabf"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "RADIO IQRA BF",
+      "shortName": "IQRA BF",
+      "lang": "fr",
+      "themeColor": "#073D32",
+      "backgroundColor": "#F5F4EF",
+      "description": "La Voix du saint Coran : direct, émissions, horaires de prière et Qibla.",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "./",
+      "scope": "./"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#073D32",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-font",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": false,
+          "supportedLocales": {
+            "ios": [
+              "fr",
+              "ar"
+            ],
+            "android": [
+              "fr",
+              "ar"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true,
+          "enableBackgroundRecording": false,
+          "recordAudioAndroid": true,
+          "microphonePermission": "RADIO IQRA BF utilise le microphone uniquement pour enregistrer et comparer votre récitation. L'enregistrement reste sur votre appareil."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "RADIO IQRA BF utilise votre position pour calculer la direction de la Qibla et les horaires de prière. Votre position reste sur l'appareil."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#C9A44C",
+          "defaultChannel": "prayer-alerts",
+          "enableRemoteNotifications": false,
+          "enableBackgroundRemoteNotifications": false
+        }
+      ],
+      "expo-status-bar",
+      "expo-updates",
+      "expo-asset"
+    ],
+    "updates": {
+      "enabled": false
+    },
+    "experiments": {
+      "baseUrl": "/radio-iqra-bf-pwa"
+    },
+    "extra": {
+      "eas": {}
+    }
+  }
+}

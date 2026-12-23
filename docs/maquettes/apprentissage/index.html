@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maquette · Apprentissage du Coran · RADIO IQRA BF</title>
+    <style>
+      @font-face {
+        font-family: 'PT Sans';
+        src: url('fonts/PTSans_400Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'PT Sans';
+        src: url('fonts/PTSans_700Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Crimson Pro';
+        src: url('fonts/CrimsonPro_600SemiBold.ttf') format('truetype');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Crimson Pro';
+        src: url('fonts/CrimsonPro_700Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Amiri';
+        src: url('fonts/Amiri_400Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      :root {
+        --vert: #073d32;
+        --vert-clair: #135b49;
+        --nuit: #101c19;
+        --or: #c9a44c;
+        --or-clair: #ffefd2;
+        --surface: #f5f4ef;
+        --carte: #ffffff;
+        --texte: #101c19;
+        --muet: #3d4946;
+        --ligne: #dce4e0;
+        --direct: #ba1a1a;
+        --succes: #1e4f43;
+        --ui: 'PT Sans', system-ui, sans-serif;
+        --titre: 'Crimson Pro', Georgia, serif;
+        --ar: 'Amiri', serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 10% 0%, rgba(201, 164, 76, 0.14), transparent 40%),
+          radial-gradient(circle at 90% 10%, rgba(19, 91, 73, 0.16), transparent 45%),
+          #eceae2;
+        color: var(--texte);
+        font-family: var(--ui);
+        line-height: 1.5;
+        padding: 2rem 1rem 4rem;
+      }
+
+      .page-head {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: min(1200px, 100%);
+        margin: 0 auto 2rem;
+      }
+
+      .page-head img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+      }
+
+      .page-head h1 {
+        margin: 0.15rem 0;
+        font-family: var(--titre);
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        line-height: 1.1;
+      }
+
+      .page-head p {
+        margin: 0;
+        color: var(--muet);
+        font-size: 0.92rem;
+      }
+
+      .kicker {
+        color: #7a5c0a;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .frames {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(330px, 390px));
+        gap: 2.5rem 1.5rem;
+        justify-content: center;
+        width: min(1200px, 100%);
+        margin: 0 auto;
+      }
+
+      .device-wrap {
+        margin: 0;
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .phone {
+        width: 100%;
+        height: 844px;
+        padding: 9px;
+        border-radius: 46px;
+        background: #101c19;
+        box-shadow: 0 24px 60px rgba(16, 28, 25, 0.28), inset 0 0 0 2px #2c3b36;
+      }
+
+      .screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 38px;
+        background: var(--surface);
+      }
+
+      .device-wrap figcaption {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muet);
+        font-size: 0.88rem;
+      }
+
+      .device-wrap figcaption strong {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--vert);
+        color: #fff;
+        font-size: 0.72rem;
+      }
+
+      .appbar {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 18px 14px 12px;
+        background: linear-gradient(180deg, #041f1a, #073d32);
+        color: #f5f4ef;
+      }
+
+      .appbar-title {
+        display: grid;
+        flex: 1;
+        min-width: 0;
+        line-height: 1.15;
+      }
+
+      .appbar-title strong {
+        font-family: var(--titre);
+        font-size: 1.22rem;
+        font-weight: 600;
+      }
+
+      .appbar-title span {
+        overflow: hidden;
+        color: #cfe2db;
+        font-size: 0.76rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .icon-btn {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid rgba(201, 164, 76, 0.35);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        color: inherit;
+        cursor: pointer;
+      }
+
+      .icon-btn.small {
+        width: 36px;
+        height: 36px;
+      }
+
+      .content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 14px 22px;
+        scrollbar-width: none;
+      }
+
+      .content::-webkit-scrollbar {
+        display: none;
+      }
+
+      .ic {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .ic.fill {
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .card {
+        padding: 14px;
+        border: 1px solid var(--ligne);
+        border-radius: 18px;
+        background: var(--carte);
+      }
+
+      .resume-card {
+        display: grid;
+        gap: 8px;
+        padding: 16px;
+        border-radius: 20px;
+        background:
+          radial-gradient(circle at 90% 10%, rgba(201, 164, 76, 0.3), transparent 45%),
+          linear-gradient(150deg, #0b4a3c, #073d32);
+        color: #f5f4ef;
+      }
+
+      .resume-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .resume-card h2 {
+        margin: 2px 0 0;
+        font-family: var(--titre);
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+
+      .resume-card p {
+        margin: 0;
+        color: #cfe2db;
+        font-size: 0.82rem;
+      }
+
+      .resume-pct {
+        color: var(--or);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 30px;
+        padding: 0 10px;
+        border: 1px solid var(--ligne);
+        border-radius: 999px;
+        background: var(--carte);
+        color: var(--muet);
+        font: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .chip.is-active {
+        border-color: var(--vert);
+        background: var(--vert);
+        color: #fff;
+      }
+
+      .chip-gold {
+        border-color: transparent;
+        background: rgba(201, 164, 76, 0.2);
+        color: var(--or);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .progress {
+        height: 6px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .progress > span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--or);
+      }
+
+      .progress.dark {
+        background: #e6f4ee;
+      }
+
+      .progress.dark > span {
+        background: var(--vert);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 46px;
+        padding: 0 16px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: var(--vert);
+        color: #fff;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn .ic {
+        width: 18px;
+        height: 18px;
+      }
+
+      .btn-or {
+        background: var(--or);
+        color: #251a00;
+      }
+
+      .btn-ghost {
+        border-color: var(--ligne);
+        background: transparent;
+        color: var(--vert);
+      }
+
+      .btn-sm {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.82rem;
+      }
+
+      .btn-block {
+        width: 100%;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .btn-row .btn {
+        flex: 1;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .stat-row div {
+        padding: 10px 6px;
+        border: 1px solid var(--ligne);
+        border-radius: 14px;
+        background: var(--carte);
+        text-align: center;
+      }
+
+      .stat-row strong {
+        display: block;
+        color: var(--vert);
+        font-family: var(--titre);
+        font-size: 1.25rem;
+        line-height: 1.1;
+      }
+
+      .stat-row span {
+        color: var(--muet);
+        font-size: 0.66rem;
+        line-height: 1.2;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 12px;
+        border: 1px solid var(--ligne);
+        border-radius: 999px;
+        background: var(--carte);
+        color: var(--muet);
+        font-size: 0.85rem;
+      }
+
+      .search .ic {
+        width: 18px;
+        height: 18px;
+      }
+
+      .list-title {
+        margin: 16px 0 8px;
+        font-family: var(--titre);
+        font-size: 1.2rem;
+      }
+
+      .surah-list {
+        display: grid;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .surah-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 6px 10px;
+        border: 1px solid var(--ligne);
+        border-radius: 14px;
+        background: var(--carte);
+      }
+
+      .surah-num {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        background: var(--or-clair);
+        color: #4d3600;
+        font-size: 0.78rem;
+        font-weight: 700;
+        clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+      }
+
+      .surah-row > div {
+        display: grid;
+        flex: 1;
+        min-width: 0;
+        line-height: 1.2;
+      }
+
+      .surah-row strong {
+        font-size: 0.88rem;
+      }
+
+      .surah-row small {
+        color: var(--muet);
+        font-size: 0.7rem;
+      }
+
+      .ring {
+        --p: 0;
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: conic-gradient(var(--or) calc(var(--p) * 1%), #e6f4ee 0);
+      }
+
+      .ring::after {
+        content: '';
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--carte);
+      }
+
+      .ring.done {
+        background: var(--succes);
+        color: #fff;
+      }
+
+      .ring.done::after {
+        display: none;
+      }
+
+      .ring.done .ic {
+        width: 16px;
+        height: 16px;
+        stroke: #fff;
+      }
+
+      .muted {
+        color: var(--muet);
+      }
+
+      .small {
+        font-size: 0.76rem;
+      }
+
+      .surah-hero {
+        display: grid;
+        gap: 8px;
+        padding: 16px;
+        border: 1px solid rgba(201, 164, 76, 0.4);
+        border-radius: 20px;
+        background:
+          radial-gradient(circle at 80% 0%, rgba(201, 164, 76, 0.18), transparent 40%),
+          var(--carte);
+        text-align: center;
+      }
+
+      .ar {
+        font-family: var(--ar);
+        direction: rtl;
+      }
+
+      .surah-hero .ar {
+        margin: 0;
+        color: var(--vert);
+        font-size: 2rem;
+        line-height: 1.5;
+      }
+
+      .surah-hero h2 {
+        margin: 0;
+        font-family: var(--titre);
+        font-size: 1.5rem;
+      }
+
+      .surah-hero p {
+        margin: 0;
+        color: var(--muet);
+        font-size: 0.78rem;
+      }
+
+      .surah-hero .btn-row {
+        margin-top: 6px;
+      }
+
+      .surah-hero .progress {
+        margin-top: 4px;
+      }
+
+      .chips {
+        display: flex;
+        gap: 6px;
+        margin: 12px 0 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+
+      .verse-list {
+        display: grid;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .verse-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 6px 10px;
+        border: 1px solid var(--ligne);
+        border-radius: 14px;
+        background: var(--carte);
+      }
+
+      .verse-row.current {
+        border-color: var(--or);
+        background: #fffaee;
+      }
+
+      .verse-num {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #e6f4ee;
+        color: var(--vert);
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .verse-row.current .verse-num {
+        background: var(--or);
+        color: #251a00;
+      }
+
+      .verse-row.done .verse-num {
+        background: var(--succes);
+        color: #fff;
+      }
+
+      .verse-row > div {
+        display: grid;
+        flex: 1;
+        line-height: 1.2;
+      }
+
+      .verse-row strong {
+        font-size: 0.84rem;
+      }
+
+      .verse-row small {
+        color: var(--muet);
+        font-size: 0.68rem;
+      }
+
+      .verse-row .ic {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        color: var(--vert);
+      }
+
+      .verse-card {
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+        border: 1px solid var(--ligne);
+        border-radius: 20px;
+        background: var(--carte);
+      }
+
+      .verse-ar {
+        margin: 0;
+        font-family: var(--ar);
+        direction: rtl;
+        text-align: right;
+        font-size: 1.85rem;
+        line-height: 2;
+      }
+
+      .word {
+        padding: 1px 3px;
+        border-radius: 6px;
+      }
+
+      .word.is-active {
+        background: rgba(201, 164, 76, 0.32);
+        color: #4d3600;
+      }
+
+      .word.is-masked {
+        background: #dce4e0;
+        color: transparent;
+        text-shadow: none;
+      }
+
+      .verse-fr {
+        margin: 0;
+        padding-top: 10px;
+        border-top: 1px dashed var(--ligne);
+        color: var(--muet);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      .verse-label {
+        margin: 0;
+        color: #7a5c0a;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .audio-panel {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--ligne);
+        border-radius: 18px;
+        background: var(--carte);
+      }
+
+      .audio-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .audio-head strong {
+        font-size: 0.9rem;
+      }
+
+      .offline-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #e6f4ee;
+        color: var(--succes);
+        font-size: 0.64rem;
+        font-weight: 700;
+      }
+
+      .audio-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .audio-btn {
+        display: grid;
+        gap: 2px;
+        justify-items: center;
+        min-height: 64px;
+        padding: 8px;
+        border: 1px solid var(--ligne);
+        border-radius: 14px;
+        background: #f8fbf9;
+        color: var(--vert);
+        font: inherit;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .audio-btn.playing {
+        border-color: var(--or);
+        background: var(--or-clair);
+        color: #4d3600;
+      }
+
+      .audio-btn .ic {
+        width: 22px;
+        height: 22px;
+      }
+
+      .control-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .control {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 34px;
+        padding: 0 10px;
+        border: 1px solid var(--ligne);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muet);
+        font: inherit;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .control .ic {
+        width: 15px;
+        height: 15px;
+      }
+
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+        .nav-row button {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 42px;
+        padding: 0 10px;
+        border: 0;
+        background: transparent;
+        color: var(--vert);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .nav-row .ic {
+        width: 18px;
+        height: 18px;
+      }
+
+      .steps {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .steps span {
+        width: 22px;
+        height: 4px;
+        border-radius: 999px;
+        background: #dce4e0;
+      }
+
+      .steps span.done {
+        background: var(--vert);
+      }
+
+      .steps span.now {
+        background: var(--or);
+      }
+
+      .mem-card {
+        display: grid;
+        gap: 14px;
+        padding: 18px 16px;
+        border: 1px solid var(--ligne);
+        border-radius: 20px;
+        background: var(--carte);
+        text-align: center;
+      }
+
+      .mem-card .ar {
+        font-size: 1.75rem;
+        line-height: 2.1;
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #dce4e0;
+      }
+
+      .dots span.on {
+        background: var(--or);
+      }
+
+      .feedback {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #e6f4ee;
+        color: var(--succes);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .feedback .ic {
+        width: 18px;
+        height: 18px;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 50px;
+        padding: 8px 10px;
+        border: 1px solid var(--ligne);
+        border-radius: 14px;
+        background: var(--carte);
+        color: var(--texte);
+        font: inherit;
+        font-size: 0.8rem;
+        text-align: start;
+        cursor: pointer;
+      }
+
+      .option .letter {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #e6f4ee;
+        color: var(--vert);
+        font-weight: 700;
+      }
+
+      .option.correct {
+        border-color: var(--succes);
+        background: #edf8f3;
+      }
+
+      .option.correct .letter {
+        background: var(--succes);
+        color: #fff;
+      }
+
+      .option.correct::after {
+        content: '✓';
+        margin-inline-start: auto;
+        color: var(--succes);
+        font-weight: 700;
+      }
+
+      .quiz-ar {
+        padding: 14px;
+        border-radius: 16px;
+        background: #073d32;
+        color: #f5f4ef;
+        font-family: var(--ar);
+        direction: rtl;
+        font-size: 1.55rem;
+        line-height: 1.9;
+        text-align: center;
+      }
+
+      .week {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        align-items: end;
+        gap: 6px;
+        height: 90px;
+        margin-top: 8px;
+      }
+
+      .week div {
+        display: grid;
+        align-items: end;
+        height: 100%;
+        gap: 4px;
+      }
+
+      .week span {
+        display: block;
+        border-radius: 5px 5px 0 0;
+        background: var(--vert);
+        opacity: 0.85;
+      }
+
+      .week small {
+        color: var(--muet);
+        font-size: 0.6rem;
+        text-align: center;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 14px 0 8px;
+      }
+
+      .section-title h3 {
+        margin: 0;
+        font-family: var(--titre);
+        font-size: 1.1rem;
+      }
+
+      .section-title span {
+        color: var(--muet);
+        font-size: 0.7rem;
+      }
+
+      .record-card {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--ligne);
+        border-radius: 18px;
+        background: var(--carte);
+      }
+
+      .record-wave {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 56px;
+      }
+
+      .record-wave span {
+        width: 4px;
+        border-radius: 999px;
+        background: var(--vert);
+        opacity: 0.55;
+      }
+
+      .record-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .record-btn {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(186, 26, 26, 0.12);
+        cursor: pointer;
+      }
+
+      .record-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--direct);
+        animation: pulse 1.6s infinite;
+      }
+
+      .record-row strong {
+        font-size: 1.2rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .record-row small {
+        display: block;
+        color: var(--muet);
+        font-size: 0.72rem;
+      }
+
+      .kids-bar {
+        background: linear-gradient(150deg, #135b49, #073d32);
+      }
+
+      .kids-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(201, 164, 76, 0.2);
+        color: var(--or);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .kids-stars .ic {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .kids-content {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+
+      .kids-hero {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        padding: 18px;
+        border: 1px solid rgba(201, 164, 76, 0.5);
+        border-radius: 22px;
+        background: linear-gradient(160deg, #fff7e4, #ffefd2);
+        color: #251a00;
+        text-align: center;
+      }
+
+      .kids-hero .ar {
+        margin: 0;
+        color: var(--vert);
+        font-size: 2rem;
+        line-height: 1.6;
+      }
+
+      .kids-hero p {
+        margin: 0;
+        font-size: 0.85rem;
+      }
+
+      .kids-play {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin-top: 4px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--vert);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(7, 61, 50, 0.3);
+        cursor: pointer;
+      }
+
+      .kids-play .ic {
+        width: 28px;
+        height: 28px;
+        fill: currentColor;
+      }
+
+      .kids-path {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 4px;
+      }
+
+      .kids-step {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e6f4ee;
+        color: var(--vert);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .kids-step.done {
+        background: var(--vert);
+        color: #fff;
+      }
+
+      .kids-step.current {
+        background: var(--or);
+        color: #251a00;
+        box-shadow: 0 0 0 5px rgba(201, 164, 76, 0.22);
+      }
+
+      .kids-step.locked {
+        background: #f0f0ec;
+        color: #8a938f;
+      }
+
+      .kids-step .ic {
+        width: 18px;
+        height: 18px;
+      }
+
+      .kids-line {
+        flex: 1;
+        height: 3px;
+        border-radius: 999px;
+        background: #e6f4ee;
+      }
+
+      .kids-line.done {
+        background: var(--vert);
+      }
+
+      .kids-reward {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 16px;
+        background: var(--vert);
+        color: #fff;
+      }
+
+      .kids-reward .big-star {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--or);
+        color: #251a00;
+      }
+
+      .kids-reward .big-star .ic {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .kids-reward strong {
+        display: block;
+      }
+
+      .kids-reward span {
+        color: #cfe2db;
+        font-size: 0.76rem;
+      }
+
+      @media (max-width: 420px) {
+        body {
+          padding: 1rem 0.5rem 3rem;
+        }
+        .phone {
+          height: 780px;
+          padding: 6px;
+          border-radius: 36px;
+        }
+        .screen {
+          border-radius: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></symbol>
+        <symbol id="i-radio" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="m6 7 10-4" /><circle cx="12" cy="14" r="2" /></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 4h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z" /></symbol>
+        <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M4 21v-9h16v9M5 12a7 7 0 0 1 14 0M12 5V2M9 21v-4a3 3 0 0 1 6 0v4" /></symbol>
+        <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m15 9-2 5-5 2 2-5z" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" /></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s1 2 2 2c0-4 2-7 2-9z" /></symbol>
+        <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6" /></symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4" /><path d="M4.9 19a9 9 0 1 1 14.2 0" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1.2-1.5 2.5M12 17h.01" /></symbol>
+        <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M7 18a4 4 0 0 1 .8-7.9A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1 2.5 8" /></symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.8 7-.9z" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></symbol>
+      </defs>
+    </svg>
+
+    <header class="page-head">
+      <img src="logo.png" alt="" width="64" height="64" />
+      <div>
+        <p class="kicker">RADIO IQRA BF · Maquette v1</p>
+        <h1>Système d’apprentissage du Coran</h1>
+        <p>
+          Parcours proposé sur 7 écrans · textes et audios verset par verset · à valider avant
+          implantation dans l’application.
+        </p>
+      </div>
+    </header>
+
+    <main class="frames">
+      <!-- 01 · Bibliothèque -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Apprendre</strong>
+                <span>Le Coran, verset par verset</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Rechercher"><svg class="ic"><use href="#i-search" /></svg></button>
+            </div>
+            <div class="content">
+              <section class="resume-card">
+                <div class="resume-top">
+                  <span class="chip chip-gold">Reprendre</span>
+                  <span class="resume-pct">34 %</span>
+                </div>
+                <h2>Al-Baqara · verset 255</h2>
+                <p>Reprenez là où vous vous êtes arrêté.</p>
+                <div class="progress"><span style="width: 34%"></span></div>
+                <div class="btn-row">
+                  <button class="btn btn-or btn-sm" type="button">
+                    <svg class="ic fill"><use href="#i-play" /></svg> Continuer
+                  </button>
+                </div>
+              </section>
+
+              <div class="stat-row">
+                <div><strong>24</strong><span>versets appris</span></div>
+                <div><strong>3</strong><span>sourates en cours</span></div>
+                <div><strong>7 j</strong><span>d’affilée</span></div>
+              </div>
+
+              <div class="search">
+                <svg class="ic"><use href="#i-search" /></svg>
+                Rechercher une sourate
+              </div>
+
+              <h2 class="list-title">Les 114 sourates</h2>
+              <ul class="surah-list">
+                <li class="surah-row">
+                  <span class="surah-num">1</span>
+                  <div><strong>Al-Fatiha</strong><small>الفَاتِحَة · 7 versets</small></div>
+                  <span class="ring done"><svg class="ic"><use href="#i-check" /></svg></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">2</span>
+                  <div><strong>Al-Baqara</strong><small>البَقَرَة · 286 versets</small></div>
+                  <span class="ring" style="--p: 34"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">3</span>
+                  <div><strong>Al-Imran</strong><small>آل عِمران · 200 versets</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">4</span>
+                  <div><strong>An-Nisa</strong><small>النِّساء · 176 versets</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">18</span>
+                  <div><strong>Al-Kahf</strong><small>الكَهف · 110 versets</small></div>
+                  <span class="ring" style="--p: 12"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">36</span>
+                  <div><strong>Yassine</strong><small>يس · 83 versets</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">55</span>
+                  <div><strong>Ar-Rahman</strong><small>الرَّحمٰن · 78 versets</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">112</span>
+                  <div><strong>Al-Ikhlas</strong><small>الإِخلاص · 4 versets</small></div>
+                  <span class="ring" style="--p: 50"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">114</span>
+                  <div><strong>An-Nas</strong><small>النّاس · 6 versets</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>01</strong> Bibliothèque · reprise, progression, recherche</figcaption>
+      </figure>
+
+      <!-- 02 · Sourate -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Al-Baqara</strong>
+                <span>286 versets · La Vache</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Favori"><svg class="ic"><use href="#i-bookmark" /></svg></button>
+            </div>
+            <div class="content">
+              <section class="surah-hero">
+                <p class="ar">البَقَرَة</p>
+                <h2>La Vache</h2>
+                <p>286 versets · sourate complète : 3 h 51 min</p>
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Écouter</button>
+                  <button class="btn btn-ghost btn-sm" type="button">Reprendre</button>
+                </div>
+                <div class="progress dark"><span style="width: 34%"></span></div>
+                <p>34 % appris · verset 255 en cours</p>
+              </section>
+
+              <div class="chips" role="group" aria-label="Filtrer les versets">
+                <button class="chip is-active" type="button">Tous</button>
+                <button class="chip" type="button">Appris</button>
+                <button class="chip" type="button">À revoir</button>
+                <button class="chip" type="button">Favoris</button>
+              </div>
+
+              <ul class="verse-list">
+                <li class="verse-row done">
+                  <span class="verse-num">1</span>
+                  <div><strong>Verset 1</strong><small>Appris</small></div>
+                  <svg class="ic"><use href="#i-check" /></svg>
+                </li>
+                <li class="verse-row done">
+                  <span class="verse-num">2</span>
+                  <div><strong>Verset 2</strong><small>Appris</small></div>
+                  <svg class="ic"><use href="#i-check" /></svg>
+                </li>
+                <li class="verse-row done">
+                  <span class="verse-num">3</span>
+                  <div><strong>Verset 3</strong><small>Appris</small></div>
+                  <svg class="ic"><use href="#i-check" /></svg>
+                </li>
+                <li class="verse-row">
+                  <span class="verse-num">4</span>
+                  <div><strong>Verset 4</strong><small>À revoir</small></div>
+                  <svg class="ic"><use href="#i-play" /></svg>
+                </li>
+                <li class="verse-row">
+                  <span class="verse-num">5</span>
+                  <div><strong>Verset 5</strong><small>Non commencé</small></div>
+                  <svg class="ic"><use href="#i-play" /></svg>
+                </li>
+                <li class="verse-row current">
+                  <span class="verse-num">255</span>
+                  <div><strong>Verset 255</strong><small>En cours · reprendre ici</small></div>
+                  <svg class="ic fill"><use href="#i-play" /></svg>
+                </li>
+              </ul>
+              <p class="small muted" style="margin: 12px 2px 0">
+                Liste virtualisée dans l’application · états illustratifs de la maquette.
+              </p>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>02</strong> Sourate · versets, filtres, sourate complète</figcaption>
+      </figure>
+
+      <!-- 03 · Apprentissage -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Al-Fatiha · 1:1</strong>
+                <span>Verset 1 sur 7</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Favori"><svg class="ic"><use href="#i-bookmark" /></svg></button>
+            </div>
+            <div class="content" style="display: grid; gap: 10px; align-content: start;">
+              <div class="steps" aria-hidden="true">
+                <span class="now"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="verse-card">
+                <p class="verse-label">Texte arabe</p>
+                <p class="ar verse-ar">
+                  <span class="word is-active">بِسْمِ</span>
+                  <span class="word">اللَّهِ</span>
+                  <span class="word">الرَّحْمَٰنِ</span>
+                  <span class="word">الرَّحِيمِ</span>
+                </p>
+                <p class="verse-label">Traduction française</p>
+                <p class="verse-fr">
+                  Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.
+                </p>
+              </div>
+
+              <div class="audio-panel">
+                <div class="audio-head">
+                  <strong>Audio du verset</strong>
+                  <span class="offline-chip"><svg class="ic" style="width:12px;height:12px"><use href="#i-check" /></svg> Hors ligne</span>
+                </div>
+                <div class="audio-buttons">
+                  <button class="audio-btn playing" type="button">
+                    <svg class="ic"><use href="#i-pause" /></svg>
+                    Arabe
+                  </button>
+                  <button class="audio-btn" type="button">
+                    <svg class="ic fill"><use href="#i-play" /></svg>
+                    Français
+                  </button>
+                </div>
+                <div class="progress dark"><span style="width: 42%"></span></div>
+                <div class="control-row">
+                  <button class="control" type="button"><svg class="ic"><use href="#i-repeat" /></svg> Répéter 3×</button>
+                  <button class="control" type="button"><svg class="ic"><use href="#i-gauge" /></svg> Vitesse 1×</button>
+                  <button class="control" type="button"><svg class="ic"><use href="#i-volume" /></svg> Volume</button>
+                </div>
+              </div>
+
+              <div class="nav-row">
+                <button type="button"><svg class="ic"><use href="#i-back" /></svg> Précédent</button>
+                <button type="button">Suivant <svg class="ic"><use href="#i-chevron" /></svg></button>
+              </div>
+
+              <button class="btn btn-or btn-block" type="button">
+                <svg class="ic"><use href="#i-check" /></svg> Marquer comme appris
+              </button>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>03</strong> Apprentissage · AR/FR, répétition, vitesse</figcaption>
+      </figure>
+
+      <!-- 04 · Mémorisation -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Mémorisation</strong>
+                <span>Al-Fatiha · 1:2</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Aide"><svg class="ic"><use href="#i-help" /></svg></button>
+            </div>
+            <div class="content" style="display: grid; gap: 12px; align-content: start;">
+              <div class="section-title">
+                <h3>Répétition 2 sur 5</h3>
+                <span>Verset 2 / 7</span>
+              </div>
+              <div class="progress dark"><span style="width: 40%"></span></div>
+
+              <div class="mem-card">
+                <p class="verse-label">Complétez le verset</p>
+                <p class="ar">
+                  <span class="word">الْحَمْدُ</span>
+                  <span class="word is-masked">لِلَّهِ</span>
+                  <span class="word is-masked">رَبِّ</span>
+                  <span class="word is-masked">الْعَالَمِينَ</span>
+                </p>
+                <p class="verse-fr" style="border-top: 0; padding-top: 0;">
+                  Louange à Allah, Seigneur de l’univers.
+                </p>
+                <div class="dots" aria-hidden="true">
+                  <span class="on"></span><span class="on"></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="audio-panel">
+                <div class="audio-head">
+                  <strong>Écouter avant de révéler</strong>
+                  <span class="offline-chip">Hors ligne</span>
+                </div>
+                <div class="audio-buttons">
+                  <button class="audio-btn" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Arabe</button>
+                  <button class="audio-btn" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Français</button>
+                </div>
+                <div class="control-row">
+                  <button class="control" type="button"><svg class="ic"><use href="#i-repeat" /></svg> Répéter 5×</button>
+                  <button class="control" type="button"><svg class="ic"><use href="#i-eye" /></svg> Révéler</button>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-repeat" /></svg> À revoir</button>
+                <button class="btn btn-or" type="button"><svg class="ic"><use href="#i-check" /></svg> Je le connais</button>
+              </div>
+              <p class="small muted" style="margin: 0 2px;">
+                Auto-évaluation personnelle : aucune note religieuse n’est délivrée.
+              </p>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>04</strong> Mémorisation · masquage, répétition, auto-évaluation</figcaption>
+      </figure>
+
+      <!-- 05 · Quiz & progression -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Quiz</strong>
+                <span>Al-Fatiha · question 3 sur 5</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Flame"><svg class="ic"><use href="#i-flame" /></svg></button>
+            </div>
+            <div class="content" style="display: grid; gap: 10px; align-content: start;">
+              <div class="quiz-ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div>
+              <h2 style="margin: 6px 2px 0; font-family: var(--titre); font-size: 1.25rem;">
+                Quelle est la traduction de ce verset ?
+              </h2>
+
+              <button class="option correct" type="button">
+                <span class="letter">A</span>
+                C’est Toi [Seul] que nous adorons, et c’est Toi [Seul] dont nous implorons secours.
+              </button>
+              <button class="option" type="button">
+                <span class="letter">B</span>
+                Guide-nous dans le droit chemin.
+              </button>
+              <button class="option" type="button">
+                <span class="letter">C</span>
+                Maître du Jour de la rétribution.
+              </button>
+
+              <div class="feedback">
+                <svg class="ic"><use href="#i-check" /></svg>
+                Bonne réponse - Al-Fatiha, verset 5.
+              </div>
+
+              <div class="card">
+                <div class="section-title" style="margin: 0 0 6px;">
+                  <h3>Votre progression</h3>
+                  <span>7 jours d’affilée</span>
+                </div>
+                <div class="stat-row" style="margin: 0 0 8px;">
+                  <div><strong>24</strong><span>versets appris</span></div>
+                  <div><strong>3</strong><span>sourates en cours</span></div>
+                  <div><strong>86 %</strong><span>quiz réussis</span></div>
+                </div>
+                <div class="week" aria-hidden="true">
+                  <div><span style="height: 35%"></span><small>L</small></div>
+                  <div><span style="height: 55%"></span><small>M</small></div>
+                  <div><span style="height: 20%"></span><small>M</small></div>
+                  <div><span style="height: 75%"></span><small>J</small></div>
+                  <div><span style="height: 45%"></span><small>V</small></div>
+                  <div><span style="height: 90%"></span><small>S</small></div>
+                  <div><span style="height: 65%"></span><small>D</small></div>
+                </div>
+              </div>
+
+              <button class="btn btn-block" type="button">Question suivante</button>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>05</strong> Quiz · correction immédiate et progression</figcaption>
+      </figure>
+
+      <!-- 06 · Récitation -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Récitation</strong>
+                <span>Al-Fatiha · 1:1</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Favori"><svg class="ic"><use href="#i-bookmark" /></svg></button>
+            </div>
+            <div class="content" style="display: grid; gap: 10px; align-content: start;">
+              <div class="verse-card" style="gap: 8px;">
+                <p class="verse-label">Verset à réciter</p>
+                <p class="ar verse-ar" style="font-size: 1.6rem;">
+                  <span class="word">بِسْمِ</span>
+                  <span class="word">اللَّهِ</span>
+                  <span class="word">الرَّحْمَٰنِ</span>
+                  <span class="word">الرَّحِيمِ</span>
+                </p>
+                <p class="verse-fr">Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.</p>
+              </div>
+
+              <div class="audio-panel">
+                <div class="audio-head">
+                  <strong>Écoutez le modèle</strong>
+                  <span class="offline-chip">Hors ligne</span>
+                </div>
+                <div class="audio-buttons">
+                  <button class="audio-btn" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Arabe</button>
+                  <button class="audio-btn" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Français</button>
+                </div>
+              </div>
+
+              <div class="record-card">
+                <div class="audio-head">
+                  <strong>Ma récitation</strong>
+                  <span class="offline-chip">Sur l’appareil</span>
+                </div>
+                <div class="record-wave" aria-hidden="true">
+                  <span style="height: 20%"></span><span style="height: 35%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 65%"></span><span style="height: 45%"></span><span style="height: 30%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 35%"></span><span style="height: 25%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 40%"></span><span style="height: 30%"></span><span style="height: 50%"></span><span style="height: 70%"></span><span style="height: 45%"></span><span style="height: 25%"></span>
+                </div>
+                <div class="record-row">
+                  <button class="record-btn" type="button" aria-label="Arrêter l’enregistrement">
+                    <span class="record-dot"></span>
+                  </button>
+                  <div>
+                    <strong>00:12</strong>
+                    <small>Enregistrement en cours…</small>
+                  </div>
+                  <button class="icon-btn small" type="button" aria-label="Supprimer" style="margin-inline-start: auto;"><svg class="ic"><use href="#i-close" /></svg></button>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-repeat" /></svg> Recommencer</button>
+                <button class="btn btn-or" type="button"><svg class="ic"><use href="#i-check" /></svg> Garder</button>
+              </div>
+              <p class="small muted" style="margin: 0 2px;">
+                L’enregistrement reste sur l’appareil. Auto-évaluation, aucune note religieuse.
+              </p>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>06</strong> Récitation · enregistrement et comparaison</figcaption>
+      </figure>
+
+      <!-- 07 · Mode enfant -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar kids-bar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Mode enfant</strong>
+                <span>Apprendre en s’amusant</span>
+              </div>
+              <span class="kids-stars"><svg class="ic"><use href="#i-star" /></svg> 7</span>
+            </div>
+            <div class="content kids-content">
+              <div class="kids-hero">
+                <p class="eyebrow" style="margin: 0;">Ma leçon du jour</p>
+                <p class="ar">بِسْمِ اللَّهِ</p>
+                <p>Au nom d’Allah</p>
+                <button class="kids-play" type="button" aria-label="Écouter la leçon"><svg class="ic"><use href="#i-play" /></svg></button>
+              </div>
+
+              <div class="kids-path" aria-hidden="true">
+                <span class="kids-step done"><svg class="ic"><use href="#i-check" /></svg></span>
+                <span class="kids-line done"></span>
+                <span class="kids-step done"><svg class="ic"><use href="#i-check" /></svg></span>
+                <span class="kids-line done"></span>
+                <span class="kids-step current"><svg class="ic"><use href="#i-star" /></svg></span>
+                <span class="kids-line"></span>
+                <span class="kids-step locked"><svg class="ic"><use href="#i-lock" /></svg></span>
+              </div>
+
+              <h2 class="list-title">Mes sourates</h2>
+              <ul class="surah-list">
+                <li class="surah-row">
+                  <span class="surah-num">1</span>
+                  <div><strong>Al-Fatiha</strong><small>7 versets · 3 étoiles</small></div>
+                  <span class="ring done"><svg class="ic"><use href="#i-check" /></svg></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">112</span>
+                  <div><strong>Al-Ikhlas</strong><small>4 versets · 2 étoiles</small></div>
+                  <span class="ring" style="--p: 50"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">114</span>
+                  <div><strong>An-Nas</strong><small>6 versets · à découvrir</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+              </ul>
+
+              <div class="kids-reward">
+                <span class="big-star" aria-hidden="true"><svg class="ic"><use href="#i-star" /></svg></span>
+                <div>
+                  <strong>Bravo !</strong>
+                  <span>3 étoiles gagnées aujourd’hui</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>07</strong> Mode enfant · simplifié et récompenses</figcaption>
+      </figure>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "note": "Les clés audio sont dérivées : {surah:3}{verse:3} pour un verset, {surah:3} pour la sourate complète, {surah:3}000 pour la Bismillah.",
+  "proxyBaseUrl": "https://radio-iqra-bf-site.fly.dev/audio",
+  "proxyUsage": "{proxyBaseUrl}/{set}/{cle}/ avec set = ar, fr ou full. La clé API AzuraCast reste côté serveur.",
+  "sets": {
+    "ar": "verset-par-verset-Alafasy",
+    "fr": "coran-francais-verset-par-verset",
+    "full": "Le-Coran-complet"
+  },
+  "verseCount": 6236,
+  "fullSurahCount": 114,
+  "bismillahCount": 112,
+  "extras": [
+    "bismillah.mp3",
+    "audhubillah.mp3"
+  ]
+}

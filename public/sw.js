@@ -1,25 +1,19 @@
-/* RADIO IQRA TV - service worker
-   Network-first : l'utilisateur reçoit toujours la dernière version publiée.
-   Bump CACHE_VERSION à chaque mise à jour du shell de l'application. */
-
-const CACHE_VERSION = 'iqra-tv-v1';
-const SHELL = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/logo.png',
-  '/icon-192.png',
-  '/icon-maskable-512.png',
-  '/apple-touch-icon.png'
-];
+/*
+ * Service worker de la PWA RADIO IQRA BF.
+ * - coquille de l'application mise en cache pour un lancement hors ligne ;
+ * - navigation : réseau d'abord, cache en secours ;
+ * - assets statiques même origine : cache d'abord puis mise à jour silencieuse ;
+ * - jamais d'interception des flux audio/vidéo ni des requêtes cross-origin (API, médias).
+ */
+const CACHE = 'iqra-radio-v1';
+const PRECACHE = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
-      .open(CACHE_VERSION)
-      .then((cache) => cache.addAll(SHELL))
-      .catch(() => undefined)
-      .then(() => self.skipWaiting())
+      .open(CACHE)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -27,31 +21,28 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key)))
-      )
-      .then(() => self.clients.claim())
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  const request = event.request;
+  const { request } = event;
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (request.destination === 'audio' || request.destination === 'video') return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put('/index.html', copy));
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() =>
-          caches.match('/index.html').then((cached) => cached || caches.match('/'))
-        )
+        .catch(async () => (await caches.match(request)) || caches.match('./')),
     );
     return;
   }
@@ -60,14 +51,14 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cached) => {
       const network = fetch(request)
         .then((response) => {
-          if (response && response.ok && response.type === 'basic') {
+          if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
           }
           return response;
         })
         .catch(() => cached);
       return cached || network;
-    })
+    }),
   );
 });
