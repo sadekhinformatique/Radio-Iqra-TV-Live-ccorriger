@@ -10,7 +10,7 @@ import { Icon } from './Icon';
 
 /** Lien direct de l'APK Android servi par le site (redirection vers la release). */
 export const MOBILE_APK_URL =
-  'https://radio-iqra-bf-site.fly.dev/telechargements/radio-iqra-bf.apk/';
+  'https://radio-iqra-bf-site.fly.dev/telechargements/radio-iqra-bf.apk';
 /** Page d'installation (APK Android et PWA iPhone). */
 export const MOBILE_APP_DOWNLOAD_URL = 'https://radio-iqra-bf-site.fly.dev/telecharger/';
 
