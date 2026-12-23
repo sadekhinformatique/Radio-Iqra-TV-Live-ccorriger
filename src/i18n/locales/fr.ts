@@ -598,7 +598,8 @@ export const fr = {
     versionTitle: 'Version web',
     versionMessage:
       'Cette fonctionnalité est disponible uniquement dans l’application mobile RADIO IQRA BF.',
-    downloadApp: 'Télécharger l’application mobile',
+    downloadApk: 'Télécharger l’APK Android',
+    installIphone: 'Installer sur iPhone',
     recordingMessage: 'L’enregistrement de la récitation nécessite l’application mobile.',
   },
   learning: {

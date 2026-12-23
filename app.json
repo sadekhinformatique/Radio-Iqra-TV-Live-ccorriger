@@ -12,6 +12,7 @@
     ],
     "ios": {
       "supportsTablet": false,
+      "bundleIdentifier": "com.radioiqrabf.app",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
@@ -38,7 +39,7 @@
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "package": "com.anonymous.radioiqrabf"
+      "package": "com.radioiqrabf.app"
     },
     "web": {
       "bundler": "metro",
@@ -120,7 +121,17 @@
       "baseUrl": "/radio-iqra-bf-pwa"
     },
     "extra": {
-      "eas": {}
-    }
+      "eas": {
+        "projectId": "1251190b-1a98-4ec0-8d30-ad1fd285cae8"
+      },
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "supportsRTL": true,
+      "forcesRTL": false
+    },
+    "owner": "sadekh-gd"
   }
 }

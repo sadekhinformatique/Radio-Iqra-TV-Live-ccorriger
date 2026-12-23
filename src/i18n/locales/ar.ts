@@ -590,7 +590,8 @@ export const ar: DictionaryShape<typeof fr> = {
   web: {
     versionTitle: 'نسخة الويب',
     versionMessage: 'هذه الميزة متاحة فقط في تطبيق RADIO IQRA BF المحمول.',
-    downloadApp: 'تحميل التطبيق المحمول',
+    downloadApk: 'تحميل تطبيق Android (APK)',
+    installIphone: 'التثبيت على iPhone',
     recordingMessage: 'تسجيل التلاوة يتطلب التطبيق المحمول.',
   },
   learning: {
