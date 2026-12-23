@@ -587,6 +587,12 @@ export const ar: DictionaryShape<typeof fr> = {
     openPolicy: 'فتح سياسة الخصوصية',
     openError: 'تعذّر فتح رابط سياسة الخصوصية.',
   },
+  web: {
+    versionTitle: 'نسخة الويب',
+    versionMessage: 'هذه الميزة متاحة فقط في تطبيق RADIO IQRA BF المحمول.',
+    downloadApp: 'تحميل التطبيق المحمول',
+    recordingMessage: 'تسجيل التلاوة يتطلب التطبيق المحمول.',
+  },
   learning: {
     title: 'تعلّم',
     subtitle: 'القرآن، آية بآية',

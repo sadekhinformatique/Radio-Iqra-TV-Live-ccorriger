@@ -18,7 +18,16 @@ import { PRAYER_ALERT_NAMES, type PrayerAlertName } from '@/prayer/prayerTimes';
 import { usePrayer } from '@/prayer/PrayerProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, spacing } from '@/theme/tokens';
-import { AppText, Button, Card, DetailHeader, Icon, Screen, StateView } from '@/ui';
+import {
+  AppText,
+  Button,
+  Card,
+  DetailHeader,
+  Icon,
+  Screen,
+  StateView,
+  WebVersionNotice,
+} from '@/ui';
 
 /** 12 — Alertes de prière : notifications locales planifiées 7 jours, test réel, permissions honnêtes. */
 export default function PrayerAlertsScreen() {
@@ -153,13 +162,16 @@ export default function PrayerAlertsScreen() {
       </AppText>
 
       {Platform.OS === 'web' ? (
-        <StateView
-          kind="info"
-          icon="notifications_off"
-          title={t('alerts.webUnavailableTitle')}
-          message={t('alerts.webUnavailableMessage')}
-          testID="alerts-web-unavailable"
-        />
+        <View style={{ gap: spacing.md }}>
+          <StateView
+            kind="info"
+            icon="notifications_off"
+            title={t('alerts.webUnavailableTitle')}
+            message={t('alerts.webUnavailableMessage')}
+            testID="alerts-web-unavailable"
+          />
+          <WebVersionNotice />
+        </View>
       ) : preferences.city === null ? (
         <StateView
           kind="info"

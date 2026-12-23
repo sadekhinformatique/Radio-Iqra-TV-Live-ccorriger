@@ -24,4 +24,9 @@ export { StateView, type StateKind, type StateViewProps } from './StateView';
 export { StatusPill, type StatusPillProps, type StatusPillTone } from './StatusPill';
 export { TextField, type TextFieldProps } from './TextField';
 export { VolumeControl, type VolumeControlProps } from './VolumeControl';
+export {
+  MOBILE_APP_DOWNLOAD_URL,
+  WebVersionNotice,
+  type WebVersionNoticeProps,
+} from './WebVersionNotice';
 export { useReduceMotion } from './useReduceMotion';

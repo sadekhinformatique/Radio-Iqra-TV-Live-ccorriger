@@ -594,6 +594,13 @@ export const fr = {
     openPolicy: 'Ouvrir la politique de confidentialité',
     openError: 'Impossible d’ouvrir le lien de la politique de confidentialité.',
   },
+  web: {
+    versionTitle: 'Version web',
+    versionMessage:
+      'Cette fonctionnalité est disponible uniquement dans l’application mobile RADIO IQRA BF.',
+    downloadApp: 'Télécharger l’application mobile',
+    recordingMessage: 'L’enregistrement de la récitation nécessite l’application mobile.',
+  },
   learning: {
     title: 'Apprendre',
     subtitle: 'Le Coran, verset par verset',

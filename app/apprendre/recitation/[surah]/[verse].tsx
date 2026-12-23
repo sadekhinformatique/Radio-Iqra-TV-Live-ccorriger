@@ -8,7 +8,7 @@ import {
 import { Directory, File, Paths } from 'expo-file-system';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 import { useAudio } from '@/audio/AudioProvider';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -25,6 +25,7 @@ import {
   QuranText,
   Screen,
   StateView,
+  WebVersionNotice,
 } from '@/ui';
 
 function formatMillis(value: number): string {
@@ -32,7 +33,24 @@ function formatMillis(value: number): string {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
+/** Sur le web, l'enregistrement n'est pas proposé : encart vers l'application mobile. */
+function WebRecitationScreen() {
+  const { t } = useI18n();
+  return (
+    <Screen
+      header={<DetailHeader title={t('learning.recitation')} />}
+      testID="screen-learning-recitation"
+    >
+      <WebVersionNotice message={t('web.recordingMessage')} />
+    </Screen>
+  );
+}
+
 export default function RecitationScreen() {
+  return Platform.OS === 'web' ? <WebRecitationScreen /> : <NativeRecitationScreen />;
+}
+
+function NativeRecitationScreen() {
   const { t } = useI18n();
   const { colors } = useTheme();
   const learning = useLearning();

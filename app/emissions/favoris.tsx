@@ -20,6 +20,7 @@ import {
   Screen,
   SegmentedControl,
   StateView,
+  WebVersionNotice,
 } from '@/ui';
 import { confirmAction } from '@/utils/confirm';
 import { formatBytes } from '@/utils/format';
@@ -180,9 +181,7 @@ export default function LibraryScreen() {
             {t('library.spaceUsed', { size: formatBytes(downloads.totalSize) })}
           </AppText>
           {Platform.OS === 'web' ? (
-            <AppText variant="bodySm" color={colors.onSurfaceVariant}>
-              {t('detail.downloadWebUnavailable')}
-            </AppText>
+            <WebVersionNotice message={t('detail.downloadWebUnavailable')} />
           ) : null}
           {offlineEntries.length === 0 ? (
             <StateView

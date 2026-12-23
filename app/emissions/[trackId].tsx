@@ -20,6 +20,7 @@ import {
   IconButton,
   Screen,
   StateView,
+  WebVersionNotice,
 } from '@/ui';
 import { confirmAction } from '@/utils/confirm';
 import { formatBytes } from '@/utils/format';
@@ -254,9 +255,7 @@ export default function EmissionDetailScreen() {
       </View>
 
       {Platform.OS === 'web' ? (
-        <AppText variant="bodySm" color={colors.onSurfaceVariant}>
-          {t('detail.downloadWebUnavailable')}
-        </AppText>
+        <WebVersionNotice message={t('detail.downloadWebUnavailable')} />
       ) : (
         <View style={{ gap: spacing.sm }}>
           {activeDownload ? (
